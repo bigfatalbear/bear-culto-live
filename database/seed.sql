@@ -13,7 +13,7 @@ begin;
 -- Cenas:   2dfce9de-0000-4000-8000-000000000101 .. 0107
 
 insert into public.igrejas (id, nome, slug, ativo)
-values ('2dfce9de-0000-4000-8000-000000000001', 'Igreja BEAR', 'bear-culto-live', true)
+values ('2dfce9de-0000-4000-8000-000000000001', 'PIBENS', 'bear-culto-live', true)
 on conflict (id) do update set nome = excluded.nome, updated_at = now();
 
 insert into public.cultos (id, igreja_id, titulo, status)
@@ -34,7 +34,7 @@ values (
   '2dfce9de-0000-4000-8000-000000000003',
   '2dfce9de-0000-4000-8000-000000000001',
   '2dfce9de-0000-4000-8000-000000000002',
-  'Igreja BEAR',
+  'PIBENS',
   'Culto ao vivo',
   'SCENE_01',
   null,
@@ -91,7 +91,7 @@ on conflict (id) do update set
 -- -----------------------------------------------------------------------------
 insert into public.configuracoes (igreja_id, chave, valor)
 values
-  ('2dfce9de-0000-4000-8000-000000000001', 'church_name',      '"Igreja BEAR"'::jsonb),
+  ('2dfce9de-0000-4000-8000-000000000001', 'church_name',      '"PIBENS"'::jsonb),
   ('2dfce9de-0000-4000-8000-000000000001', 'service_title',    '"Culto ao vivo"'::jsonb),
   ('2dfce9de-0000-4000-8000-000000000001', 'language',         '"pt-BR"'::jsonb),
   ('2dfce9de-0000-4000-8000-000000000001', 'theme',            '"light"'::jsonb),

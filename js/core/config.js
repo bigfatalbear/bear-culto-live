@@ -11,7 +11,7 @@ export const TENANT = {
 };
 
 export const DEFAULT_CONFIG = {
-  churchName: 'Igreja BEAR',
+  churchName: 'PIBENS',
   serviceTitle: 'Culto ao vivo',
   // Chave publishable pública (segura para frontend); nunca service_role/sb_secret_/sbp_.
   supabaseUrl: 'https://ichxiilizeysmroglrvj.supabase.co',
