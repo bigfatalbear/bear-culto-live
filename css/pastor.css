@@ -284,3 +284,31 @@ a.scene-card:hover {
   .grid-desktop > .col-participantes,
   .grid-desktop > .pastor-participants { grid-area: participants; }
 }
+
+/* ---------- Correções do console escuro ---------- */
+.pastor-page {
+  --text: #e8edf7;
+  --text-secondary: #a9b6d3;
+  --surface-secondary: #1b2947;
+  --line: #2a3a5e;
+  --line-strong: #3b4d75;
+}
+.pastor-page h1,
+.pastor-page h2,
+.pastor-page h3,
+.pastor-page p,
+.pastor-page strong,
+.pastor-page label { color: inherit; }
+.pastor-page .vu {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  padding: 0;
+  background: #0a1020;
+  border-color: #3b4d75;
+}
+.pastor-page .vu__track { width: 100%; }
+.pastor-page .status-bar__meter { flex: 1 1 260px; min-width: 200px; }
+.pastor-page #btn-install { margin-left: auto; }
+

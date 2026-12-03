@@ -30,7 +30,10 @@ export const DEFAULT_CONFIG = {
 
 export function loadConfig() {
   try {
-    return { ...DEFAULT_CONFIG, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    // Migração: nomes antigos salvos no aparelho não podem sobrescrever a identidade atual.
+    if (saved.churchName === 'Igreja BEAR') saved.churchName = DEFAULT_CONFIG.churchName;
+    return { ...DEFAULT_CONFIG, ...saved };
   } catch {
     return { ...DEFAULT_CONFIG };
   }
