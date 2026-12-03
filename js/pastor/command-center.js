@@ -120,7 +120,7 @@ function setDot(id, tone) {
 function renderHealth() {
   const app = state.app;
   const online = state.online;
-  const live = app === 'LIVE';
+  const live = Boolean(state.service?.ao_vivo) && app !== 'ENDED';
   const connection = !online ? 'offline' : app === 'RECONNECTING' || app === 'CONNECTING' ? 'connecting' : app === 'ERROR' ? 'error' : app === 'LIVE' || app === 'CONNECTED' ? 'connected' : 'offline';
   const connectionText = { offline: 'Offline', connecting: 'Conectando…', connected: 'Conectado', error: 'Erro de conexão' }[connection];
   $('health-connection') && ($('health-connection').textContent = connectionText);

@@ -85,9 +85,10 @@ function renderStatus() {
     ENDED: '⚫ CULTO ENCERRADO', PAUSED: '🟢 SISTEMA ONLINE', APP_LOADING: '🟡 PREPARANDO...',
   };
   const pill = $('status-estado');
+  const effective = state.service?.ao_vivo && state.app !== 'ENDED' ? 'LIVE' : state.app;
   if (pill) {
-    pill.textContent = labels[state.app] || labels.OFFLINE;
-    pill.className = `cc-chip ${state.app === 'LIVE' ? 'cc-chip--live' : state.app === 'CONNECTED' ? 'cc-chip--ok' : ''}`.trim();
+    pill.textContent = labels[effective] || labels.OFFLINE;
+    pill.className = `cc-chip ${effective === 'LIVE' ? 'cc-chip--live' : effective === 'CONNECTED' ? 'cc-chip--ok' : ''}`.trim();
   }
   if ($('status-detalhe')) $('status-detalhe').textContent = state.online ? `${config.churchName} · ${formatTime()}` : 'Sem internet — dados salvos neste aparelho';
   if ($('status-ouvintes')) $('status-ouvintes').textContent = String(state.listeners || 0);
