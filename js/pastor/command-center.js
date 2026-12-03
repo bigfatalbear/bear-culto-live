@@ -77,6 +77,12 @@ export function confirmModal(title, message, confirmLabel, danger = true) {
       const prev = overlay.onclick;
       overlay.onclick = (e) => { if (e.target === overlay) resolve(false); prev?.(e); };
     }
+    const onEsc = (e) => {
+      if (e.key !== 'Escape') return;
+      resolve(false);
+      document.removeEventListener('keydown', onEsc);
+    };
+    document.addEventListener('keydown', onEsc);
   });
 }
 
