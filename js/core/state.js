@@ -40,13 +40,16 @@ export function subscribe(fn) {
 }
 
 export function setState(patch) {
-  if (patch.app && patch.app !== state.app && !transitions[state.app]?.includes(patch.app)) {
-    // Transição não declarada é ignorada para evitar estados impossíveis.
-    return false;
+  const next = { ...patch };
+  let ok = true;
+  if (next.app && next.app !== state.app && !transitions[state.app]?.includes(next.app)) {
+    // Transição inválida é ignorada, mas os demais campos ainda são aplicados.
+    delete next.app;
+    ok = false;
   }
-  Object.assign(state, patch);
+  Object.assign(state, next);
   subscribers.forEach((fn) => fn(state));
-  return true;
+  return ok;
 }
 
 export function setApp(next) { return setState({ app: next }); }
