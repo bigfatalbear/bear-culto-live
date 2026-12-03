@@ -6,7 +6,7 @@ import { uid, clamp, formatTime } from '../core/utils.js';
 import { safeRunAsync } from '../core/errors.js';
 import { logger } from '../core/logger.js';
 import { ensureSession } from '../supabase/client.js';
-import { loadAll, upsert, update, logEvent, insert } from '../supabase/database.js';
+import { loadAll, upsert, update, logEvent, insert, claimPastorRole } from '../supabase/database.js';
 import { watchTable } from '../supabase/realtime.js';
 import { connect as livekitConnect } from '../audio/audio-webrtc.js';
 import { obs } from '../scenes/obs-engine.js';
@@ -173,6 +173,7 @@ async function loadAndRender() {
 async function startService() {
   setState({ app: 'CONNECTING' });
   await safeRunAsync(() => ensureSession(), null);
+  await safeRunAsync(() => claimPastorRole(), false);
   const existing = await safeRunAsync(() => loadAll(), null);
   const service = Array.isArray(existing?.culto_estado) ? existing.culto_estado[0] : null;
   if (service?.ao_vivo) { await loadAndRender(); return; }

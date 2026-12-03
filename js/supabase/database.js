@@ -68,6 +68,15 @@ export async function logEvent(type, extra = {}) {
   if (error) logger.warn('Falha ao registrar evento', error);
 }
 
+// Primeiro usuário a abrir a mesa do pastor recebe o papel (somente se não houver pastor).
+export async function claimPastorRole() {
+  const client = await getSupabase();
+  if (!client) return false;
+  const { data, error } = await client.rpc('reivindicar_pastor');
+  if (error) { logger.warn('Não foi possível reivindicar papel de pastor', error); return false; }
+  return Boolean(data);
+}
+
 export async function registerParticipant(nome, identidade) {
   return insert('participantes', { nome, identidade_livekit: identidade, conectado: true, microfone_habilitado: false });
 }

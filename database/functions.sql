@@ -227,4 +227,29 @@ grant execute on function public.promover_perfil(uuid, text) to authenticated;
 grant execute on function public.incrementar_ouvintes(uuid, integer) to anon, authenticated;
 grant execute on function public.incrementar_amem(uuid) to anon, authenticated;
 
+-- -----------------------------------------------------------------------------
+-- Primeiro pastor: quem abrir a mesa do pastor primeiro recebe o papel.
+-- Somente se ainda não existir pastor/admin no projeto.
+-- -----------------------------------------------------------------------------
+create or replace function public.reivindicar_pastor()
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_uid uuid := auth.uid();
+begin
+  if v_uid is null then return false; end if;
+  if exists (select 1 from public.perfis where role in ('pastor', 'admin')) then return false; end if;
+  insert into public.perfis (id, nome, role)
+  values (v_uid, 'Pastor', 'pastor')
+  on conflict (id) do update set role = 'pastor', updated_at = now();
+  return true;
+end;
+$$;
+
+revoke all on function public.reivindicar_pastor() from public;
+grant execute on function public.reivindicar_pastor() to authenticated;
+
 -- Fim de functions.sql
