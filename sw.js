@@ -1,5 +1,5 @@
 /* BEAR CULTO LIVE · service worker offline-first · id 2dfce9de-de4b-57ae-a291-a170c20195cd */
-const CACHE_VERSION = 'bear-culto-live-v3';
+const CACHE_VERSION = 'bear-culto-live-v4';
 const CORE_ASSETS = [
   './', './index.html', './pastor.html', './admin.html', './offline.html',
   './css/core.css', './css/design-system.css', './css/accessibility.css',

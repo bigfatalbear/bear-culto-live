@@ -40,7 +40,7 @@
     .pastor-page .card { background: #141d33; border: 1px solid #2a3a5e; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
     .pastor-page .card > h2 { margin: 0 0 12px; font-size: 1.1rem; }
     .pastor-page .card__hint { margin: 0 0 12px; font-size: .85rem; opacity: .78; }
-    .pastor-page .btn { min-height: 44px; padding: 9px 13px; border: 1px solid #3b4d75; border-radius: 10px; background: #1b2947; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+    .pastor-page .btn { min-width: 0; min-height: 44px; padding: 9px 13px; border: 1px solid #3b4d75; border-radius: 10px; background: #1b2947; color: inherit; font: inherit; font-weight: 700; text-align: center; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
     .pastor-page .btn:hover:not(:disabled) { filter: brightness(1.18); }
     .pastor-page .btn:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
     .pastor-page .btn:disabled { opacity: .5; cursor: not-allowed; }
@@ -57,8 +57,8 @@
     .pastor-page .list__item { padding: 12px; border: 1px solid #2a3a5e; border-radius: 10px; background: #101a30; }
     .pastor-page .list__item p { margin: 6px 0; overflow-wrap: anywhere; }
     .pastor-page .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #243354; font-size: .75rem; font-weight: 800; }
-    .pastor-page .scene-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; }
-    .pastor-page .scene-btn { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border: 1px solid #3b4d75; border-radius: 10px; background: #1b2947; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+    .pastor-page .scene-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .pastor-page .scene-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 48px; padding: 8px; border: 1px solid #3b4d75; border-radius: 10px; background: #1b2947; color: inherit; font: inherit; font-size: .95rem; font-weight: 800; line-height: 1.15; text-align: center; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
     .pastor-page .scene-btn[aria-pressed="true"] { background: #123c2b; border-color: #22c55e; }
     .pastor-page .scene-btn:hover:not(:disabled) { border-color: #7aa2ff; filter: brightness(1.15); }
     .pastor-page .scene-btn:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; box-shadow: 0 0 0 6px #facc1533; }
