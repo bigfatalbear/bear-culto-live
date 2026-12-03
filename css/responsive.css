@@ -1,0 +1,257 @@
+/* BEAR CULTO LIVE · responsive.css
+   Mobile-first: 320 · 375 · 480 · 768 · 1024 · 1280 · 1440px.
+   Base (<= 320px) já definida nos demais arquivos; aqui entram os refinamentos. */
+
+/* ---------- 320px ---------- */
+@media (min-width: 320px) {
+  :root {
+    --gap: 0.75rem;
+  }
+
+  .app-header,
+  .pastor-toolbar,
+  .admin-nav {
+    padding-inline: 0.75rem;
+  }
+
+  .member-main,
+  .admin-main {
+    padding-inline: 0.75rem;
+  }
+
+  .grid-desktop {
+    padding-inline: 0.75rem;
+  }
+
+  .btn--huge {
+    width: 100%;
+  }
+}
+
+/* ---------- 375px ---------- */
+@media (min-width: 375px) {
+  :root {
+    --gap: 0.875rem;
+  }
+
+  .app-header__actions,
+  .pastor-toolbar__group {
+    gap: 0.375rem;
+  }
+
+  .scene {
+    padding-inline: 1.25rem;
+  }
+
+  .member-nav a,
+  .member-nav button {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+}
+
+/* ---------- 480px ---------- */
+@media (min-width: 480px) {
+  :root {
+    --gap: 1rem;
+  }
+
+  .app-header,
+  .pastor-toolbar,
+  .admin-nav {
+    padding-inline: 1rem;
+  }
+
+  .member-main,
+  .admin-main {
+    padding: 1rem;
+  }
+
+  .grid-desktop {
+    padding: 1rem;
+  }
+
+  .member-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .amen-button {
+    width: 100%;
+  }
+
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .control-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toast {
+    bottom: 1.25rem;
+  }
+}
+
+/* ---------- 768px ---------- */
+@media (min-width: 768px) {
+  :root {
+    --gap: 1.125rem;
+    --header-h: 4.5rem;
+  }
+
+  .app-header,
+  .pastor-toolbar,
+  .admin-nav {
+    padding: 0.875rem 1.25rem;
+  }
+
+  .member-main,
+  .admin-main {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .grid-desktop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas:
+      "scenes stage"
+      "participants participants";
+    gap: 1.125rem;
+    padding: 1.25rem;
+  }
+
+  .scene-stage {
+    min-height: 54vh;
+    min-height: 54dvh;
+  }
+
+  .member-hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 1024px ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --gap: 1.25rem;
+  }
+
+  .app-header,
+  .pastor-toolbar,
+  .admin-nav {
+    padding-inline: 1.5rem;
+  }
+
+  .member-main,
+  .admin-main {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  /* Layout pastor desktop: CENAS | PALCO | PARTICIPANTES */
+  .grid-desktop {
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 2.2fr) minmax(240px, 1fr);
+    grid-template-areas: "scenes stage participants";
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .grid-desktop > :nth-child(1),
+  .grid-desktop > [data-col="scenas"],
+  .grid-desktop > [data-col="scenes"],
+  .grid-desktop > .col-scenas,
+  .grid-desktop > .pastor-scenes { grid-area: scenes; }
+
+  .grid-desktop > :nth-child(2),
+  .grid-desktop > [data-col="palco"],
+  .grid-desktop > [data-col="stage"],
+  .grid-desktop > .col-palco,
+  .grid-desktop > .pastor-stage { grid-area: stage; }
+
+  .grid-desktop > :nth-child(3),
+  .grid-desktop > [data-col="participantes"],
+  .grid-desktop > [data-col="participants"],
+  .grid-desktop > .col-participantes,
+  .grid-desktop > .pastor-participants { grid-area: participants; }
+
+  .stage-preview .scene-stage {
+    min-height: 0;
+  }
+
+  .admin-main {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .admin-nav {
+    flex-direction: column;
+    align-items: stretch;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .admin-main > .admin-nav {
+    grid-column: 1;
+  }
+
+  .admin-main > :not(.admin-nav) {
+    grid-column: 2;
+  }
+}
+
+/* ---------- 1280px ---------- */
+@media (min-width: 1280px) {
+  :root {
+    --gap: 1.5rem;
+  }
+
+  .grid-desktop {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 2.4fr) minmax(260px, 1fr);
+    gap: 1.5rem;
+    padding-inline: 2rem;
+  }
+
+  .scene {
+    padding-inline: 3rem;
+  }
+
+  .scene-stage {
+    min-height: 62vh;
+    min-height: 62dvh;
+  }
+
+  .member-main,
+  .admin-main {
+    padding-inline: 2rem;
+  }
+}
+
+/* ---------- 1440px ---------- */
+@media (min-width: 1440px) {
+  .grid-desktop,
+  .member-main,
+  .admin-main {
+    max-width: var(--maxw);
+    margin-inline: auto;
+  }
+
+  .scene__title {
+    font-size: clamp(2rem, 3vw, 3.25rem);
+  }
+
+  .app-header,
+  .pastor-toolbar,
+  .admin-nav {
+    padding-inline: max(2rem, calc((100vw - var(--maxw)) / 2));
+  }
+}

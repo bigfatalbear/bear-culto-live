@@ -1,0 +1,202 @@
+/* BEAR CULTO LIVE · accessibility.css
+   WCAG AA: foco visível, navegação por teclado, alvos >= 48x48px,
+   redução de movimento e controle de ampliação da fonte via --font-scale. */
+
+/* Conteúdo apenas para leitores de tela */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Link de pulo — aparece ao receber foco */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0.75rem 1rem;
+  transform: translateY(-250%);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-2);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: #FFFFFF;
+}
+
+/* Foco visível em todos os elementos interativos */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@supports not selector(:focus-visible) {
+  a:focus,
+  button:focus,
+  input:focus,
+  select:focus,
+  textarea:focus,
+  summary:focus,
+  [tabindex]:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.scene-stage:focus-visible,
+[tabindex="-1"]:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: -4px;
+}
+
+/* Áreas clicáveis mínimas (reforço para links e controles avulsos) */
+a:not(.skip-link),
+button,
+summary,
+[role="button"],
+label[for] {
+  min-height: var(--tap-min);
+}
+
+a:not(.skip-link),
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Controles de ampliação de fonte */
+.font-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-height: var(--tap-min);
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.font-controls button,
+.font-controls [role="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0.25rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.font-controls button:hover,
+.font-controls [role="button"]:hover {
+  background: var(--surface-secondary);
+  border-color: var(--line);
+}
+
+.font-controls__label {
+  padding-inline: 0.375rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.font-controls__value {
+  min-width: 3ch;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respeito a prefers-reduced-motion: animações e transições desligadas */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .scene,
+  .t-FADE .scene,
+  .t-SLIDE_LEFT .scene,
+  .t-SLIDE_RIGHT .scene,
+  .t-SLIDE_UP .scene,
+  .t-SLIDE_DOWN .scene,
+  .t-ZOOM .scene {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .status-dot--live,
+  .status-dot--onair {
+    animation: none !important;
+    box-shadow: 0 0 0 3px var(--surface-secondary) !important;
+  }
+
+  .skeleton,
+  .spinner {
+    animation: none !important;
+  }
+}
+
+/* Alto contraste / cores forçadas pelo sistema */
+@media (forced-colors: active) {
+  .btn,
+  .chip,
+  .panel,
+  .field input,
+  .field select,
+  .field textarea,
+  .queue-item,
+  .prayer-card,
+  .toast {
+    border: 1px solid ButtonText;
+  }
+
+  .status-dot {
+    forced-color-adjust: none;
+    outline: 1px solid ButtonText;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Mesa de controle do pastor — BEAR CULTO LIVE">
+  <title>BEAR CULTO LIVE · Mesa do pastor</title>
+  <link rel="manifest" href="./manifest-pastor.json">
+  <link rel="stylesheet" href="./css/core.css">
+  <link rel="stylesheet" href="./css/design-system.css">
+  <link rel="stylesheet" href="./css/accessibility.css">
+  <link rel="stylesheet" href="./css/pastor.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <style>
+    /* Fallback funcional: o design-system pode sobrescrever estas regras. */
+    .pastor-page { margin: 0; min-height: 100dvh; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b1020; color: #e8edf7; }
+    .pastor-page [hidden] { display: none !important; }
+    .pastor-page .skip-link { position: absolute; left: -9999px; top: 0; }
+    .pastor-page .skip-link:focus { left: 8px; z-index: 200; padding: 10px; background: #fff; color: #000; }
+    .pastor-page .status-bar { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding: 10px 16px; background: #111a2e; border-bottom: 1px solid #2a3a5e; }
+    .pastor-page .status-bar__brand { font-weight: 800; letter-spacing: .04em; }
+    .pastor-page .status-bar__brand span { font-weight: 500; opacity: .7; }
+    .pastor-page .status-bar__grid { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .pastor-page .status-item { display: flex; flex-direction: column; gap: 2px; min-width: 90px; }
+    .pastor-page .status-item__label { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; opacity: .7; }
+    .pastor-page .status-pill { font-size: 1rem; font-weight: 800; }
+    .pastor-page .status-pill--offline { color: #cbd5e1; }
+    .pastor-page .status-pill--connecting { color: #facc15; }
+    .pastor-page .status-pill--online { color: #4ade80; }
+    .pastor-page .status-pill--live { color: #f87171; }
+    .pastor-page .status-bar__meter { min-width: 210px; flex: 1 1 210px; }
+    .pastor-page .vu { display: grid; gap: 4px; }
+    .pastor-page .vu__track { height: 14px; border: 1px solid #3b4d75; border-radius: 8px; background: #0a1020; overflow: hidden; }
+    .pastor-page .vu__fill { height: 100%; width: 0; background: #22c55e; transition: width 80ms linear, background 120ms linear; }
+    .pastor-page .vu__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .82rem; font-weight: 700; }
+    .pastor-page .vu__clip { color: #fca5a5; font-weight: 800; }
+    .pastor-page .pastor-grid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(360px, 1.45fr) minmax(300px, 1.15fr); gap: 16px; padding: 16px; align-items: start; }
+    @media (max-width: 1000px) { .pastor-page .pastor-grid { grid-template-columns: 1fr; } }
+    .pastor-page .card { background: #141d33; border: 1px solid #2a3a5e; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .pastor-page .card > h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    .pastor-page .card__hint { margin: 0 0 12px; font-size: .85rem; opacity: .78; }
+    .pastor-page .btn { min-height: 44px; padding: 9px 13px; border: 1px solid #3b4d75; border-radius: 10px; background: #1b2947; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+    .pastor-page .btn:hover:not(:disabled) { filter: brightness(1.18); }
+    .pastor-page .btn:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+    .pastor-page .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .pastor-page .btn--mic { width: 100%; min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 1.35rem; font-weight: 900; background: #123c2b; border-color: #22c55e; }
+    .pastor-page .btn--mic[data-mode="on"] { background: #4a1520; border-color: #f87171; }
+    .pastor-page .btn--mic[data-mode="word"] { background: #3a3210; border-color: #facc15; }
+    .pastor-page .btn__icon { font-size: 1.8rem; line-height: 1; }
+    .pastor-page .btn__state { font-size: .75rem; letter-spacing: .08em; opacity: .85; }
+    .pastor-page .btn--danger { background: #4a1520; border-color: #f87171; }
+    .pastor-page .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+    .pastor-page .row > * { flex: 0 1 auto; }
+    .pastor-page .field { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #3b4d75; border-radius: 10px; background: #0c1427; color: inherit; font: inherit; }
+    .pastor-page .list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .pastor-page .list__item { padding: 12px; border: 1px solid #2a3a5e; border-radius: 10px; background: #101a30; }
+    .pastor-page .list__item p { margin: 6px 0; overflow-wrap: anywhere; }
+    .pastor-page .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #243354; font-size: .75rem; font-weight: 800; }
+    .pastor-page .scene-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; }
+    .pastor-page .scene-btn { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border: 1px solid #3b4d75; border-radius: 10px; background: #1b2947; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+    .pastor-page .scene-btn[aria-pressed="true"] { background: #123c2b; border-color: #22c55e; }
+    .pastor-page .scene-stage { min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; border: 1px solid #3b4d75; border-radius: 12px; background: #050a16; text-align: center; overflow-wrap: anywhere; }
+    .pastor-page .scene__title { margin: 0; font-size: 2rem; }
+    .pastor-page .scene__verse { margin: 0; max-width: 60ch; line-height: 1.45; }
+    .pastor-page .scene__ref { margin: 0; font-weight: 800; opacity: .8; }
+    .pastor-page .preview { min-height: 130px; padding: 12px; border: 1px dashed #4c618f; border-radius: 10px; background: #0d1730; overflow-wrap: anywhere; }
+    .pastor-page .preview h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .pastor-page .preview p { margin: 4px 0; }
+    .pastor-page .toasts { position: fixed; right: 12px; bottom: 12px; z-index: 300; display: grid; gap: 8px; max-width: min(380px, calc(100vw - 24px)); }
+    .pastor-page .toast { padding: 12px 14px; border: 1px solid #3b4d75; border-radius: 10px; background: #1b2947; box-shadow: 0 8px 24px #0008; font-weight: 700; }
+    .pastor-page .toast--warn { border-color: #facc15; }
+    .pastor-page .toast--error { border-color: #f87171; }
+    .pastor-page .toast--ok { border-color: #4ade80; }
+    .pastor-page .contraste-alto .scene-stage, .pastor-page .contraste-alto .preview { background: #000; color: #fff; border-color: #fff; }
+    .pastor-page .empty { margin: 0; opacity: .7; font-size: .9rem; }
+    .pastor-page .result-btn { width: 100%; text-align: left; white-space: normal; }
+  </style>
+</head>
+<body class="pastor-page">
+  <a class="skip-link" href="#conteudo-pastor">Ir para o conteúdo principal</a>
+
+  <header id="status-bar" class="status-bar" role="status" aria-live="polite">
+    <div class="status-bar__brand">BEAR CULTO LIVE <span>· Pastor</span></div>
+    <div class="status-bar__grid">
+      <div class="status-item">
+        <span class="status-item__label">Estado</span>
+        <strong id="status-estado" class="status-pill status-pill--offline">⚫ DESCONECTADO</strong>
+        <span id="status-detalhe" class="status-item__label">Aguardando conexão</span>
+      </div>
+      <div class="status-item">
+        <span class="status-item__label">Ouvintes</span>
+        <strong id="status-ouvintes" class="status-pill">0</strong>
+      </div>
+      <div class="status-item">
+        <span class="status-item__label">Qualidade</span>
+        <strong id="status-qualidade" class="status-pill">Sem conexão</strong>
+      </div>
+      <div class="status-item">
+        <span class="status-item__label">Microfone</span>
+        <strong id="status-microfone" class="status-pill">🔇 Desligado</strong>
+      </div>
+      <div class="status-item">
+        <span class="status-item__label">Sincronização</span>
+        <strong id="status-sync" class="status-pill">Aguardando…</strong>
+      </div>
+    </div>
+    <div class="status-bar__meter">
+      <div id="vu-meter" class="vu" role="meter" aria-label="Nível do microfone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="SEM SINAL">
+        <div class="vu__track"><div id="vu-fill" class="vu__fill"></div></div>
+        <div class="vu__meta">
+          <span id="vu-level">SEM SINAL</span>
+          <span id="vu-peak">Pico 0%</span>
+          <span id="vu-clipping" class="vu__clip" hidden>⚠️ CLIPPING — reduza o volume</span>
+        </div>
+      </div>
+    </div>
+    <button id="btn-install" class="btn" type="button" hidden>📲 Instalar aplicativo</button>
+  </header>
+
+  <main id="conteudo-pastor" class="pastor-grid">
+    <div class="pastor-col pastor-col--audio">
+      <section class="card" aria-labelledby="titulo-mic">
+        <h2 id="titulo-mic">🎙️ Microfone</h2>
+        <p class="card__hint">Ligue para falar ao culto. Ao passar a palavra, o pastor é silenciado automaticamente.</p>
+        <button id="btn-mic" class="btn btn--mic" type="button" data-mode="off" aria-pressed="false">
+          <span id="btn-mic-icon" class="btn__icon" aria-hidden="true">🎙️</span>
+          <span id="btn-mic-label">LIGAR MICROFONE</span>
+          <span id="btn-mic-state" class="btn__state">DESLIGADO · SEM TRANSMISSÃO</span>
+        </button>
+        <p id="mic-error" class="vu__clip" role="alert" hidden></p>
+        <div class="row">
+          <label class="field" for="mic-device">Dispositivo de entrada</label>
+          <select id="mic-device" class="field">
+            <option value="">Microfone padrão</option>
+          </select>
+          <button id="btn-refresh-devices" class="btn" type="button">🔄 Atualizar microfones</button>
+        </div>
+        <div class="row">
+          <label class="field" for="mic-volume">Volume de monitoramento</label>
+          <input id="mic-volume" class="field" type="range" min="0" max="100" value="80">
+          <button id="btn-test-tone" class="btn" type="button">🔊 Testar alto-falante</button>
+        </div>
+        <div class="row">
+          <button id="btn-wake" class="btn" type="button" aria-pressed="false">🔆 Manter tela ligada</button>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="titulo-acessibilidade">
+        <h2 id="titulo-acessibilidade">♿ Acessibilidade</h2>
+        <div class="row">
+          <button id="font-down" class="btn" type="button" aria-label="Diminuir tamanho do texto">A-</button>
+          <span id="font-size-label" class="badge">100%</span>
+          <button id="font-up" class="btn" type="button" aria-label="Aumentar tamanho do texto">A+</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="pastor-col pastor-col--cenas">
+      <section class="card" aria-labelledby="titulo-cenas">
+        <h2 id="titulo-cenas">🎬 Cenas do culto</h2>
+        <p class="card__hint">Toque em uma cena para colocá-la no ar e sincronizar com todos.</p>
+        <div id="scene-buttons" class="scene-buttons"></div>
+        <div class="row">
+          <button id="btn-scene-fullscreen" class="btn" type="button">⛶ Tela cheia</button>
+          <button id="btn-contrast" class="btn" type="button" aria-pressed="false">◐ Alto contraste</button>
+        </div>
+        <h3>Prévia</h3>
+        <div id="scene-preview" class="preview" aria-label="Prévia da cena"></div>
+        <h3>Palco (no ar)</h3>
+        <div id="stage-wrap">
+          <div id="stage" class="scene-stage" aria-label="Cena exibida ao vivo"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="titulo-versiculo">
+        <h2 id="titulo-versiculo">📖 Versículo</h2>
+        <p class="card__hint">Busca offline na Bíblia importada neste aparelho.</p>
+        <div class="row">
+          <label class="field" for="verse-search">Buscar versículo</label>
+          <input id="verse-search" class="field" type="search" placeholder="Ex.: João 3:16" autocomplete="off">
+        </div>
+        <div class="row">
+          <button id="btn-verse-favorites" class="btn" type="button" aria-pressed="false">⭐ Favoritos</button>
+          <button id="btn-verse-font-down" class="btn" type="button" aria-label="Diminuir fonte do versículo">A-</button>
+          <button id="btn-verse-font-up" class="btn" type="button" aria-label="Aumentar fonte do versículo">A+</button>
+        </div>
+        <div id="verse-results" class="list" aria-live="polite"></div>
+        <p id="verse-selected" class="badge">Nenhum versículo selecionado</p>
+        <div class="row">
+          <button id="btn-verse-fav" class="btn" type="button" disabled>☆ Salvar favorito</button>
+          <button id="btn-verse-activate" class="btn btn--danger" type="button" disabled>📖 ATIVAR NO CULTO</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="pastor-col pastor-col--participacao">
+      <section class="card" aria-labelledby="titulo-fila">
+        <h2 id="titulo-fila">🙋 Fila de palavra</h2>
+        <ul id="queue-list" class="list"></ul>
+        <p id="queue-empty" class="empty">Nenhum pedido de palavra no momento.</p>
+      </section>
+
+      <section class="card" aria-labelledby="titulo-oracoes">
+        <h2 id="titulo-oracoes">🙏 Pedidos de oração</h2>
+        <p class="card__hint">Pedidos marcados como privados ficam somente nesta mesa.</p>
+        <div class="row">
+          <button id="btn-prayer-show-read" class="btn" type="button" aria-pressed="false">👁 Mostrar lidos</button>
+        </div>
+        <ul id="prayer-list" class="list"></ul>
+        <p id="prayer-empty" class="empty">Nenhum pedido de oração pendente.</p>
+      </section>
+
+      <section class="card" aria-labelledby="titulo-amen">
+        <h2 id="titulo-amen">🙏 Améns</h2>
+        <p><strong id="amen-count" class="status-pill status-pill--online">0</strong> améns registrados neste culto.</p>
+        <div class="row">
+          <button id="btn-end-service" class="btn btn--danger" type="button">🔴 ENCERRAR CULTO</button>
+          <button id="btn-new-culto" class="btn" type="button" hidden>🆕 INICIAR NOVO CULTO</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-region" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="./js/pastor/app-pastor.js"></script>
+</body>
+</html>

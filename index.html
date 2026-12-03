@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <meta name="description" content="BEAR CULTO LIVE — ouça o culto, acompanhe as cenas e participe.">
+  <title>BEAR CULTO LIVE · Membro</title>
+  <link rel="manifest" href="./manifest-membro.json">
+  <link rel="stylesheet" href="./css/core.css">
+  <link rel="stylesheet" href="./css/design-system.css">
+  <link rel="stylesheet" href="./css/accessibility.css">
+  <link rel="stylesheet" href="./css/member.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <style>
+    .member-page [hidden] { display: none !important; }
+    .member-page .member-main { max-width: 720px; }
+    .member-page .onboarding { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+    .member-page .join-btn { min-height: 72px; font-size: 1.35rem; width: 100%; }
+    .member-page .participate { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .member-page .participate .btn { min-height: 56px; }
+    .member-page .modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: #0f172a99; }
+    .member-page .modal__box { width: min(460px, 100%); display: grid; gap: 12px; padding: 20px; border-radius: var(--radius-lg); background: var(--surface); }
+    .member-page .status-line { font-weight: 700; }
+  </style>
+</head>
+<body class="member-page">
+  <a class="skip-link" href="#conteudo-membro">Ir para o conteúdo principal</a>
+  <div class="member-shell">
+    <header class="app-header">
+      <strong id="church-name">BEAR CULTO LIVE</strong>
+      <div class="member-hero__meta">
+        <span id="live-badge" class="live-badge" hidden><span class="status-dot"></span> AO VIVO</span>
+        <span id="connection-indicator" class="badge" role="status">⚫ OFFLINE</span>
+        <span>Ouvintes: <strong id="listeners-count">0</strong></span>
+      </div>
+    </header>
+
+    <main id="conteudo-membro" class="member-main">
+      <section id="onboarding" class="onboarding" aria-labelledby="onboarding-title">
+        <h1 id="onboarding-title">Paz do Senhor!</h1>
+        <p>Digite seu nome para entrar no culto. Não é preciso criar conta.</p>
+        <label for="member-name">Seu nome</label>
+        <input id="member-name" class="field" type="text" maxlength="80" autocomplete="name" placeholder="Seu nome">
+        <p id="name-status" class="hint" role="status"></p>
+        <div class="row">
+          <button id="btn-save-name" class="btn" type="button">Salvar meu nome</button>
+          <button id="btn-test-sound" class="btn" type="button">🔊 Testar meu som</button>
+          <button id="btn-mic-access" class="btn" type="button">🎙️ Permitir microfone</button>
+        </div>
+        <label for="mic-select">Microfone preferido</label>
+        <select id="mic-select" class="field"><option value="">Padrão do aparelho</option></select>
+        <p id="audio-check-status" class="hint" role="status"></p>
+        <button id="btn-onboarding-continue" class="btn btn--primary" type="button">CONTINUAR</button>
+      </section>
+
+      <section id="culto" hidden>
+        <div class="member-hero">
+          <h1 id="service-title" class="member-hero__title">Culto ao vivo</h1>
+          <button id="btn-join" class="btn btn--primary join-btn" type="button">▶ TOCAR PARA OUVIR O CULTO</button>
+          <p id="member-status" class="status-line" role="status" aria-live="polite">Você está prestes a entrar no culto.</p>
+          <div id="error-banner" class="panel" hidden role="alert">
+            <p id="error-message"></p>
+            <button id="btn-retry" class="btn" type="button">TENTAR NOVAMENTE</button>
+          </div>
+        </div>
+
+        <div class="panel scene-stage-wrap">
+          <div id="stage" class="scene-stage" aria-label="Cena atual do culto"></div>
+        </div>
+
+        <div class="panel">
+          <label for="volume-range">🔊 Volume</label>
+          <input id="volume-range" class="field" type="range" min="0" max="100" value="80">
+        </div>
+
+        <div class="participate" aria-label="Participação">
+          <button id="btn-pray-word" class="btn" type="button">✋ QUERO ORAR</button>
+          <button id="btn-sing-word" class="btn" type="button">🎵 QUERO CANTAR</button>
+          <button id="btn-amen" class="amen-button" type="button" aria-pressed="false">🙏 AMÉM</button>
+          <button id="btn-prayer" class="btn" type="button">🙏 PEDIDO DE ORAÇÃO</button>
+        </div>
+        <p class="hint">Améns enviados: <strong id="amen-count">0</strong></p>
+      </section>
+
+      <div class="row font-controls">
+        <button id="font-down" class="btn btn--sm" type="button" aria-label="Diminuir texto">A-</button>
+        <span id="font-size-label" class="badge">100%</span>
+        <button id="font-up" class="btn btn--sm" type="button" aria-label="Aumentar texto">A+</button>
+        <button id="btn-install" class="btn btn--sm" type="button" hidden>📲 Instalar aplicativo</button>
+      </div>
+
+      <footer class="footer">
+        <p>Este sistema existe para servir à comunicação e à edificação da igreja.</p>
+        <p>"Adorai ao SENHOR na beleza da santidade." — Salmos 96:9</p>
+      </footer>
+    </main>
+  </div>
+
+  <div id="prayer-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="prayer-title">
+    <form id="prayer-form" class="modal__box">
+      <h2 id="prayer-title">Pedido de oração</h2>
+      <label for="prayer-name">Nome</label>
+      <input id="prayer-name" class="field" type="text" maxlength="80" required>
+      <label for="prayer-message">Pedido</label>
+      <textarea id="prayer-message" class="field" rows="4" maxlength="500" required></textarea>
+      <div class="row">
+        <button id="btn-send-prayer" class="btn btn--primary" type="submit">ENVIAR</button>
+        <button id="btn-close-prayer" class="btn" type="button">FECHAR</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/member/app-membro.js"></script>
+</body>
+</html>

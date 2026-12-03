@@ -1,0 +1,11 @@
+{
+  "name": "bear-culto-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BEAR CULTO LIVE — plataforma PWA de cultos ao vivo",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check sw.js && node --check js/core/app.js && node --check js/core/state.js && node --check js/scenes/scene-manager.js && node --check js/audio/audio-engine.js"
+  }
+}

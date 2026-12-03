@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>BEAR CULTO LIVE · Administração</title>
+  <link rel="stylesheet" href="./css/core.css">
+  <link rel="stylesheet" href="./css/design-system.css">
+  <link rel="stylesheet" href="./css/accessibility.css">
+  <link rel="stylesheet" href="./css/admin.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <style>
+    .admin-page [hidden] { display: none !important; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .admin-page .field { display: grid; gap: 4px; margin-bottom: 10px; }
+    .admin-page .modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #0f172a99; padding: 16px; }
+    .admin-page .modal__box { width: min(520px, 100%); display: grid; gap: 12px; padding: 20px; border-radius: var(--radius-lg); background: var(--surface); }
+    .admin-page code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#admin-content">Ir para o conteúdo principal</a>
+  <header class="app-header"><strong>BEAR CULTO LIVE</strong><span>Administração</span><button id="btn-install" class="btn btn--sm" type="button" hidden>📲 Instalar</button></header>
+  <main id="admin-content" class="member-main">
+    <form id="config-form" class="panel">
+      <h1>Configurações</h1>
+      <h2>1. Igreja</h2>
+      <label class="field">Nome da igreja<input id="s-church" class="field" type="text" maxlength="80"></label>
+      <label class="field">Título do culto<input id="s-title" class="field" type="text" maxlength="80"></label>
+      <label class="field">Logo (URL)<input id="s-logo" class="field" type="url"></label>
+      <h2>2. Culto</h2>
+      <label class="field">Duração da transição (ms)<input id="s-transition" class="field" type="number" min="0" max="2000" step="100"></label>
+      <label class="field">Volume padrão<input id="s-volume" class="field" type="number" min="0" max="1" step="0.05"></label>
+      <h2>3. Supabase</h2>
+      <label class="field">URL do projeto<input id="s-url" class="field" type="url" placeholder="https://xxxx.supabase.co"></label>
+      <label class="field">Chave pública (publishable / anon)<input id="s-key" class="field" type="text" autocomplete="off"></label>
+      <p class="hint">Nunca informe SERVICE_ROLE_KEY, sb_secret_* ou sbp_* — são segredos.</p>
+      <button id="btn-test-supabase" class="btn" type="button">Testar conexão</button>
+      <h2>4. LiveKit</h2>
+      <label class="field">URL da sala (wss://)<input id="s-livekit-url" class="field" type="text"></label>
+      <label class="field">Endpoint seguro de token<input id="s-livekit-token" class="field" type="text"></label>
+      <button id="btn-test-livekit" class="btn" type="button">Testar configuração</button>
+      <h2>5. IA opcional</h2>
+      <label class="check"><input id="s-ai" type="checkbox"> Habilitar recursos de IA (desativado por padrão)</label>
+      <p class="hint">A IA nunca controla microfone, publica conteúdo nem altera o culto sem aprovação.</p>
+      <h2>6. PWA</h2><button id="btn-install-2" class="btn" type="button">Instalar aplicativo</button>
+      <h2>7. Aparência</h2>
+      <label class="field">Idioma<select id="s-language" class="field"><option value="pt-BR">Português (Brasil)</option></select></label>
+      <label class="field">Tema<select id="s-theme" class="field"><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
+      <label class="field">Cor primária<input id="s-color" class="field" type="color"></label>
+      <label class="field">Escala de fonte<input id="s-font" class="field" type="number" min="0.8" max="2" step="0.1"></label>
+      <label class="check"><input id="s-reduced" type="checkbox"> Movimento reduzido</label>
+      <div class="row"><button class="btn btn--primary" type="submit">SALVAR CONFIGURAÇÃO</button></div>
+    </form>
+
+    <section class="panel">
+      <h2>8. Bíblia offline</h2>
+      <p class="hint">Importe apenas tradução cuja licença permita redistribuição. A responsabilidade pela licença é do administrador.</p>
+      <input id="bible-file" type="file" accept=".json,application/json" hidden>
+      <button id="btn-import-bible" class="btn" type="button">Importar Bíblia (.json)</button>
+      <p>Versículos importados: <strong id="bible-count">0</strong></p>
+    </section>
+
+    <section class="panel">
+      <h2>9. Diagnóstico do sistema</h2>
+      <button id="btn-run-diag" class="btn" type="button">Executar diagnóstico</button>
+      <ul id="diag-list" class="list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>10. Backup</h2>
+      <div class="row"><button id="btn-export" class="btn" type="button">Exportar backup</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        <button id="btn-import-backup" class="btn" type="button">Importar backup</button>
+        <button id="btn-clear-all" class="btn btn--danger" type="button">Apagar todos os dados locais</button></div>
+    </section>
+
+    <section class="panel">
+      <h2>11. Sobre</h2>
+      <p>Versão 1.0.0 · Identificador técnico: 2dfce9de-de4b-57ae-a291-a170c20195cd</p>
+      <p>Este sistema existe para servir à comunicação e à edificação da igreja.</p>
+      <p>"Adorai ao SENHOR na beleza da santidade." — Salmos 96:9</p>
+      <button id="btn-pix" class="btn" type="button">❤️ AJUDE O DESENVOLVEDOR</button>
+    </section>
+  </main>
+
+  <div id="pix-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pix-title">
+    <div class="modal__box">
+      <h2 id="pix-title">Apoie o desenvolvimento</h2>
+      <p>Se este sistema está sendo útil para sua igreja, você pode apoiar o desenvolvimento.</p>
+      <code id="pix-code">00020126330014br.gov.bcb.pix0111015619225015204000053039865802BR5921FABIO SILVA DOS ANJOS6009Sao Paulo62290525REC6AF09CB01264A2203363336304C140</code>
+      <p id="pix-status" role="status"></p>
+      <div class="row"><button id="btn-copy-pix" class="btn btn--primary" type="button">COPIAR PIX</button><button id="btn-close-pix" class="btn" type="button">FECHAR</button></div>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/admin/app-admin.js"></script>
+</body>
+</html>
