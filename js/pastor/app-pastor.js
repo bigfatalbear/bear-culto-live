@@ -16,6 +16,7 @@ import { createWakeLock } from '../pwa/wake-lock.js';
 import { initPastorAudio } from './pastor-audio.js';
 import { initPastorScenes } from './pastor-scenes.js';
 import { initParticipantControl } from './participant-control.js';
+import { confirmModal } from './command-center.js';
 
 const $ = (id) => document.getElementById(id);
 const config = boot('Pastor');
@@ -86,7 +87,7 @@ function renderStatus() {
   const pill = $('status-estado');
   if (pill) {
     pill.textContent = labels[state.app] || labels.OFFLINE;
-    pill.className = `status-pill status-pill--${state.app === 'LIVE' ? 'live' : state.app === 'CONNECTING' || state.app === 'RECONNECTING' ? 'connecting' : state.app === 'CONNECTED' ? 'online' : 'offline'}`;
+    pill.className = `cc-chip ${state.app === 'LIVE' ? 'cc-chip--live' : state.app === 'CONNECTED' ? 'cc-chip--ok' : ''}`.trim();
   }
   if ($('status-detalhe')) $('status-detalhe').textContent = state.online ? `${config.churchName} · ${formatTime()}` : 'Sem internet — dados salvos neste aparelho';
   if ($('status-ouvintes')) $('status-ouvintes').textContent = String(state.listeners || 0);
@@ -98,9 +99,9 @@ function renderStatus() {
   if (btn) {
     btn.dataset.mode = pastorAudio.isActive() ? 'on' : 'off';
     btn.setAttribute('aria-pressed', String(pastorAudio.isActive()));
-    if ($('btn-mic-label')) $('btn-mic-label').textContent = pastorAudio.isActive() ? 'MICROFONE ATIVO' : 'LIGAR MICROFONE';
+    if ($('btn-mic-label')) $('btn-mic-label').textContent = pastorAudio.isActive() ? 'DESLIGAR MICROFONE' : 'ATIVAR MICROFONE';
     if ($('btn-mic-icon')) $('btn-mic-icon').textContent = pastorAudio.isActive() ? '🔴' : '🎙️';
-    if ($('btn-mic-state')) $('btn-mic-state').textContent = pastorAudio.isActive() ? 'ATIVO · TRANSMITINDO' : 'DESLIGADO · SEM TRANSMISSÃO';
+    if ($('btn-mic-state')) $('btn-mic-state').textContent = pastorAudio.isActive() ? 'NO AR · TRANSMITINDO' : 'DESLIGADO · SEM TRANSMISSÃO';
   }
   if ($('btn-new-culto')) $('btn-new-culto').hidden = state.app !== 'ENDED';
   if ($('church-name')) $('church-name').textContent = config.churchName || 'BEAR CULTO LIVE';
@@ -190,7 +191,8 @@ async function startService() {
 }
 
 async function endService() {
-  if (!window.confirm('Encerrar o culto?')) return;
+  const ok = await confirmModal('ENCERRAR CULTO?', 'Isso finalizará o culto atual. Os dados permanecem no histórico.', 'ENCERRAR CULTO');
+  if (!ok) return;
   if (!state.service?.id) return toast('Nenhum culto ativo.', 'warning');
   await safeRunAsync(() => update('culto_estado', state.service.id, { ao_vivo: false, updated_at: new Date().toISOString() }), null);
   await logEvent('CULTO_ENCERRADO');
@@ -226,7 +228,10 @@ $('btn-prayer-show-read').addEventListener('click', (e) => {
   participants.renderPrayers(state.prayers, on);
 });
 $('btn-end-service').addEventListener('click', () => void endService());
-$('btn-new-culto').addEventListener('click', () => void startService());
+$('btn-new-culto').addEventListener('click', async () => {
+  const ok = await confirmModal('INICIAR NOVO CULTO?', 'Isso limpará os indicadores do culto anterior.', 'INICIAR', false);
+  if (ok) await startService();
+});
 
 (async () => {
   setState({ app: 'CONNECTING' });

@@ -1,9 +1,9 @@
 /* BEAR CULTO LIVE · service worker offline-first · id 2dfce9de-de4b-57ae-a291-a170c20195cd */
-const CACHE_VERSION = 'bear-culto-live-v4';
+const CACHE_VERSION = 'bear-culto-live-v5';
 const CORE_ASSETS = [
   './', './index.html', './pastor.html', './admin.html', './offline.html',
   './css/core.css', './css/design-system.css', './css/accessibility.css',
-  './css/member.css', './css/pastor.css', './css/admin.css', './css/responsive.css',
+  './css/member.css', './css/pastor.css', './css/admin.css', './css/responsive.css', './css/command-center.css',
   './js/core/app.js', './js/core/router.js', './js/core/state.js', './js/core/config.js',
   './js/core/logger.js', './js/core/errors.js', './js/core/utils.js',
   './js/db/local.js', './js/db/bible.js',
@@ -12,7 +12,7 @@ const CORE_ASSETS = [
   './js/scenes/obs-engine.js', './js/scenes/scene-manager.js', './js/scenes/scene-renderer.js', './js/scenes/transitions.js',
   './js/supabase/client.js', './js/supabase/realtime.js', './js/supabase/database.js', './js/supabase/auth.js',
   './js/member/app-membro.js', './js/member/onboarding.js', './js/member/member-audio.js', './js/member/member-scenes.js',
-  './js/pastor/app-pastor.js', './js/pastor/pastor-audio.js', './js/pastor/participant-control.js', './js/pastor/pastor-scenes.js',
+  './js/pastor/app-pastor.js', './js/pastor/pastor-audio.js', './js/pastor/participant-control.js', './js/pastor/pastor-scenes.js', './js/pastor/command-center.js',
   './js/admin/app-admin.js', './js/admin/configuration.js', './js/admin/diagnostics.js',
   './js/pwa/install.js', './js/pwa/wake-lock.js', './js/pwa/offline.js',
   './assets/bible/biblia.json', './manifest-membro.json', './manifest-pastor.json',

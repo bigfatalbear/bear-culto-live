@@ -20,9 +20,17 @@ export function initPastorScenes({ toast } = {}) {
     obs.scenes().forEach((scene) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'scene-btn';
-      btn.textContent = scene.nome;
-      btn.setAttribute('aria-pressed', String(obs.current()?.id === scene.id));
+      btn.className = 'cc-scene scene-btn';
+      btn.dataset.sceneId = scene.id;
+      const onAir = obs.current()?.id === scene.id;
+      btn.setAttribute('aria-pressed', String(onAir));
+      const tag = document.createElement('span');
+      tag.className = 'cc-scene__tag';
+      tag.textContent = onAir ? '● NO AR' : 'CENA';
+      const label = document.createElement('span');
+      label.textContent = scene.nome;
+      btn.append(tag, label);
+      // Fallback: se o Command Center não estiver ativo, mantém o comportamento original.
       btn.onclick = async () => {
         await obs.activate(scene.id, { broadcast: true });
         renderScenes();
@@ -34,7 +42,8 @@ export function initPastorScenes({ toast } = {}) {
   }
 
   function renderPreview() {
-    if (!preview) return;
+    // No Command Center o prévio é gerenciado por command-center.js.
+    if (!preview || document.getElementById('btn-take')) return;
     const scene = obs.current();
     preview.replaceChildren();
     if (!scene) { preview.textContent = 'Nenhuma cena no ar.'; return; }
