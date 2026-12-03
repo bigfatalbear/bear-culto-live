@@ -1,9 +1,9 @@
 // Mesa do pastor: microfone local, VU meter e publição no LiveKit.
-import { audio } from '../audio/audio-engine.js';
-import { publishMicrophone } from '../audio/audio-webrtc.js';
-import { listMicrophones, requestMicrophoneAccess, watchDevices } from '../audio/microphone.js';
-import { safeRunAsync } from '../core/errors.js';
-import { clamp } from '../core/utils.js';
+import { audio } from '../audio/audio-engine.js?v=7';
+import { publishMicrophone } from '../audio/audio-webrtc.js?v=7';
+import { listMicrophones, requestMicrophoneAccess, watchDevices } from '../audio/microphone.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
+import { clamp } from '../core/utils.js?v=7';
 
 export function initPastorAudio({ onMeter, onMessage } = {}) {
   let deviceId = '';

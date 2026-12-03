@@ -1,10 +1,10 @@
 // BEAR CULTO LIVE · onboarding do membro: nome salvo localmente e checagem de áudio.
-import { uid } from '../core/utils.js';
-import { safeRunAsync } from '../core/errors.js';
-import { loadConfig, saveConfig } from '../core/config.js';
-import { localGet, localSet } from '../db/local.js';
-import { audio } from '../audio/audio-engine.js';
-import { listMicrophones, requestMicrophoneAccess, watchDevices } from '../audio/microphone.js';
+import { uid } from '../core/utils.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
+import { loadConfig, saveConfig } from '../core/config.js?v=7';
+import { localGet, localSet } from '../db/local.js?v=7';
+import { audio } from '../audio/audio-engine.js?v=7';
+import { listMicrophones, requestMicrophoneAccess, watchDevices } from '../audio/microphone.js?v=7';
 
 const PROFILE_KEY = 'member';
 

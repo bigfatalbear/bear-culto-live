@@ -1,8 +1,8 @@
 // Controle de participantes, fila de palavra e pedidos de oração.
-import { update, logEvent } from '../supabase/database.js';
-import { publishMicrophone } from '../audio/audio-webrtc.js';
-import { throttle } from '../core/utils.js';
-import { safeRunAsync } from '../core/errors.js';
+import { update, logEvent } from '../supabase/database.js?v=7';
+import { publishMicrophone } from '../audio/audio-webrtc.js?v=7';
+import { throttle } from '../core/utils.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
 
 export function initParticipantControl({ toast, onMicChange } = {}) {
   let queue = [];

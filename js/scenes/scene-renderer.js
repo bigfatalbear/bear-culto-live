@@ -1,4 +1,4 @@
-import { loadConfig } from '../core/config.js';
+import { loadConfig } from '../core/config.js?v=7';
 
 // Nunca usar innerHTML com dados vindos do usuário/Banco. Aqui tudo é textContent.
 export function renderScene(scene, targetId = 'stage') {

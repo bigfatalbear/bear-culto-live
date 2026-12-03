@@ -1,7 +1,7 @@
 // Acesso a dados do culto. Servidor é fonte de verdade; updated_at evita estado antigo.
-import { getSupabase } from './client.js';
-import { logger } from '../core/logger.js';
-import { TENANT } from '../core/config.js';
+import { getSupabase } from './client.js?v=7';
+import { logger } from '../core/logger.js?v=7';
+import { TENANT } from '../core/config.js?v=7';
 
 const TENANT_TABLES = new Set(['culto_estado', 'cenas']);
 const CULTO_TABLES = new Set(['participantes', 'fila_palavra', 'pedidos_oracao', 'eventos_culto']);

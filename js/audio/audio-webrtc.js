@@ -1,6 +1,6 @@
 // LiveKit: identidade, permissão, token e sala ficam separados. Nunca gerar token privilegiado no navegador.
-import { loadConfig } from '../core/config.js';
-import { logger } from '../core/logger.js';
+import { loadConfig } from '../core/config.js?v=7';
+import { logger } from '../core/logger.js?v=7';
 
 let room = null;
 let LiveKitModule = null;

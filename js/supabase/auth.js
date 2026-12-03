@@ -1,4 +1,4 @@
-import { getSupabase, ensureSession } from './client.js';
+import { getSupabase, ensureSession } from './client.js?v=7';
 
 export async function currentUser() { return ensureSession(); }
 

@@ -1,5 +1,5 @@
 // Áudio local: microfone, VU meter, mute, volume, teste de alto-falante.
-import { meterFromAnalyser } from './audio-meter.js';
+import { meterFromAnalyser } from './audio-meter.js?v=7';
 
 export class AudioEngine {
   constructor() {

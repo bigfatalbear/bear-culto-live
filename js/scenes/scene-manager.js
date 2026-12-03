@@ -1,7 +1,7 @@
-import { state, setState } from '../core/state.js';
-import { upsert, logEvent } from '../supabase/database.js';
-import { renderScene } from './scene-renderer.js';
-import { animateScene } from './transitions.js';
+import { state, setState } from '../core/state.js?v=7';
+import { upsert, logEvent } from '../supabase/database.js?v=7';
+import { renderScene } from './scene-renderer.js?v=7';
+import { animateScene } from './transitions.js?v=7';
 
 export const DEFAULT_SCENES = [
   { id: 'SCENE_01', nome: 'ABERTURA', tipo: 'abertura', conteudo: { titulo: 'Bem-vindo ao culto' }, ordem: 1, transicao: 'FADE', duracao: 400, ativo: false },

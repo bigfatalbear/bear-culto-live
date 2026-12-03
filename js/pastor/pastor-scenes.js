@@ -1,10 +1,10 @@
 // Cenas, prévia, versículos e favoritos na mesa do pastor.
-import { obs } from '../scenes/obs-engine.js';
-import { renderScene } from '../scenes/scene-renderer.js';
-import { searchBible, listFavorites, addFavorite } from '../db/bible.js';
-import { clamp, debounce } from '../core/utils.js';
-import { safeRunAsync } from '../core/errors.js';
-import { loadConfig, saveConfig } from '../core/config.js';
+import { obs } from '../scenes/obs-engine.js?v=7';
+import { renderScene } from '../scenes/scene-renderer.js?v=7';
+import { searchBible, listFavorites, addFavorite } from '../db/bible.js?v=7';
+import { clamp, debounce } from '../core/utils.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
+import { loadConfig, saveConfig } from '../core/config.js?v=7';
 
 export function initPastorScenes({ toast } = {}) {
   let selectedVerse = null;

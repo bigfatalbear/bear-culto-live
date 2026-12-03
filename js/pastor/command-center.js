@@ -1,10 +1,10 @@
 // BEAR CULTO LIVE · Command Center — camada de operação sobre a arquitetura existente.
 // Não substitui app-pastor.js: apenas lê o estado central e adiciona preview/program,
 // health, relógio, modais, hotkeys e modos de operação.
-import { state, subscribe } from '../core/state.js';
-import { loadConfig, saveConfig } from '../core/config.js';
-import { obs } from '../scenes/obs-engine.js';
-import { animateScene } from '../scenes/transitions.js';
+import { state, subscribe } from '../core/state.js?v=7';
+import { loadConfig, saveConfig } from '../core/config.js?v=7';
+import { obs } from '../scenes/obs-engine.js?v=7';
+import { animateScene } from '../scenes/transitions.js?v=7';
 
 const $ = (id) => document.getElementById(id);
 const PREF_KEY = 'bcl.pastor.ui.v1';

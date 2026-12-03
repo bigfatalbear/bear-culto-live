@@ -1,5 +1,5 @@
 // IndexedDB local-first: config, perfil, favoritos, Bíblia, último estado e fila de saída.
-import { PROJECT_ID } from '../core/config.js';
+import { PROJECT_ID } from '../core/config.js?v=7';
 
 const DB_NAME = 'bear-culto-live';
 const VERSION = 1;

@@ -1,11 +1,11 @@
 // BEAR CULTO LIVE · cenas do membro: somente leitura/sincronização local, nunca transmite.
-import { state, setState } from '../core/state.js';
-import { debounce } from '../core/utils.js';
-import { safeRunAsync } from '../core/errors.js';
-import { localGet, localSet } from '../db/local.js';
-import { getVerse } from '../db/bible.js';
-import { loadAll } from '../supabase/database.js';
-import { obs } from '../scenes/obs-engine.js';
+import { state, setState } from '../core/state.js?v=7';
+import { debounce } from '../core/utils.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
+import { localGet, localSet } from '../db/local.js?v=7';
+import { getVerse } from '../db/bible.js?v=7';
+import { loadAll } from '../supabase/database.js?v=7';
+import { obs } from '../scenes/obs-engine.js?v=7';
 
 const LAST_KEY = 'latest';
 

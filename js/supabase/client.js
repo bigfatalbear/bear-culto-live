@@ -1,6 +1,6 @@
 // Cliente Supabase — somente chave PUBLICABLE. Nunca SERVICE_ROLE_KEY / sb_secret_ / sbp_.
-import { supabaseConfig } from '../core/config.js';
-import { logger } from '../core/logger.js';
+import { supabaseConfig } from '../core/config.js?v=7';
+import { logger } from '../core/logger.js?v=7';
 
 let clientPromise = null;
 

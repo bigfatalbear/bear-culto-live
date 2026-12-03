@@ -1,20 +1,20 @@
 // BEAR CULTO LIVE · aplicativo do membro.
-import { boot, registerSW } from '../core/app.js';
-import { loadConfig, saveConfig } from '../core/config.js';
-import { state, setState, subscribe } from '../core/state.js';
-import { throttle, clamp } from '../core/utils.js';
-import { safeRunAsync } from '../core/errors.js';
-import { logger } from '../core/logger.js';
-import { localGet, localSet } from '../db/local.js';
-import { getMemberIdentity, getMemberName, initOnboarding } from './onboarding.js';
-import { initMemberAudio } from './member-audio.js';
-import { initMemberScenes } from './member-scenes.js';
-import { ensureSession } from '../supabase/client.js';
-import { insert, loadAll, requestWord, sendPrayer, logEvent } from '../supabase/database.js';
-import { watchTable } from '../supabase/realtime.js';
-import { setupInstall } from '../pwa/install.js';
-import { createWakeLock } from '../pwa/wake-lock.js';
-import { renderScene } from '../scenes/scene-renderer.js';
+import { boot, registerSW } from '../core/app.js?v=7';
+import { loadConfig, saveConfig } from '../core/config.js?v=7';
+import { state, setState, subscribe } from '../core/state.js?v=7';
+import { throttle, clamp } from '../core/utils.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
+import { logger } from '../core/logger.js?v=7';
+import { localGet, localSet } from '../db/local.js?v=7';
+import { getMemberIdentity, getMemberName, initOnboarding } from './onboarding.js?v=7';
+import { initMemberAudio } from './member-audio.js?v=7';
+import { initMemberScenes } from './member-scenes.js?v=7';
+import { ensureSession } from '../supabase/client.js?v=7';
+import { insert, loadAll, requestWord, sendPrayer, logEvent } from '../supabase/database.js?v=7';
+import { watchTable } from '../supabase/realtime.js?v=7';
+import { setupInstall } from '../pwa/install.js?v=7';
+import { createWakeLock } from '../pwa/wake-lock.js?v=7';
+import { renderScene } from '../scenes/scene-renderer.js?v=7';
 
 const $ = (id) => document.getElementById(id);
 const config = boot('Membro');

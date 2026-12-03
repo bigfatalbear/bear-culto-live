@@ -1,5 +1,5 @@
 // Bíblia offline: conteúdo importado pelo administrador (licença de redistribuição é responsabilidade do administrador).
-import { localGet, localSet, localAll } from './local.js';
+import { localGet, localSet, localAll } from './local.js?v=7';
 
 const normalize = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 

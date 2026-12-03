@@ -1,20 +1,20 @@
 /* BEAR CULTO LIVE · service worker offline-first · id 2dfce9de-de4b-57ae-a291-a170c20195cd */
-const CACHE_VERSION = 'bear-culto-live-v6';
+const CACHE_VERSION = 'bear-culto-live-v7';
 const CORE_ASSETS = [
   './', './index.html', './pastor.html', './admin.html', './offline.html',
-  './css/core.css', './css/design-system.css', './css/accessibility.css',
-  './css/member.css', './css/pastor.css', './css/admin.css', './css/responsive.css', './css/command-center.css',
-  './js/core/app.js', './js/core/router.js', './js/core/state.js', './js/core/config.js',
-  './js/core/logger.js', './js/core/errors.js', './js/core/utils.js',
-  './js/db/local.js', './js/db/bible.js',
-  './js/audio/audio-engine.js', './js/audio/audio-meter.js', './js/audio/microphone.js',
-  './js/audio/audio-diagnostics.js', './js/audio/audio-webrtc.js',
-  './js/scenes/obs-engine.js', './js/scenes/scene-manager.js', './js/scenes/scene-renderer.js', './js/scenes/transitions.js',
-  './js/supabase/client.js', './js/supabase/realtime.js', './js/supabase/database.js', './js/supabase/auth.js',
-  './js/member/app-membro.js', './js/member/onboarding.js', './js/member/member-audio.js', './js/member/member-scenes.js',
-  './js/pastor/app-pastor.js', './js/pastor/pastor-audio.js', './js/pastor/participant-control.js', './js/pastor/pastor-scenes.js', './js/pastor/command-center.js',
-  './js/admin/app-admin.js', './js/admin/configuration.js', './js/admin/diagnostics.js',
-  './js/pwa/install.js', './js/pwa/wake-lock.js', './js/pwa/offline.js',
+  './css/core.css?v=7', './css/design-system.css?v=7', './css/accessibility.css?v=7',
+  './css/member.css?v=7', './css/pastor.css?v=7', './css/admin.css?v=7', './css/responsive.css?v=7', './css/command-center.css?v=7',
+  './js/core/app.js?v=7', './js/core/router.js?v=7', './js/core/state.js?v=7', './js/core/config.js?v=7',
+  './js/core/logger.js?v=7', './js/core/errors.js?v=7', './js/core/utils.js?v=7',
+  './js/db/local.js?v=7', './js/db/bible.js?v=7',
+  './js/audio/audio-engine.js?v=7', './js/audio/audio-meter.js?v=7', './js/audio/microphone.js?v=7',
+  './js/audio/audio-diagnostics.js?v=7', './js/audio/audio-webrtc.js?v=7',
+  './js/scenes/obs-engine.js?v=7', './js/scenes/scene-manager.js?v=7', './js/scenes/scene-renderer.js?v=7', './js/scenes/transitions.js?v=7',
+  './js/supabase/client.js?v=7', './js/supabase/realtime.js?v=7', './js/supabase/database.js?v=7', './js/supabase/auth.js?v=7',
+  './js/member/app-membro.js?v=7', './js/member/onboarding.js?v=7', './js/member/member-audio.js?v=7', './js/member/member-scenes.js?v=7',
+  './js/pastor/app-pastor.js?v=7', './js/pastor/pastor-audio.js?v=7', './js/pastor/participant-control.js?v=7', './js/pastor/pastor-scenes.js?v=7', './js/pastor/command-center.js?v=7',
+  './js/admin/app-admin.js?v=7', './js/admin/configuration.js?v=7', './js/admin/diagnostics.js?v=7',
+  './js/pwa/install.js?v=7', './js/pwa/wake-lock.js?v=7', './js/pwa/offline.js?v=7',
   './assets/bible/biblia.json', './manifest-membro.json', './manifest-pastor.json',
 ];
 

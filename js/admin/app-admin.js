@@ -1,12 +1,12 @@
 // BEAR CULTO LIVE · painel administrativo.
-import { boot, registerSW } from '../core/app.js';
-import { loadConfig } from '../core/config.js';
-import { getBible, importBible } from '../db/bible.js';
-import { localAll, localSet, clearLocalData } from '../db/local.js';
-import { setupInstall } from '../pwa/install.js';
-import { safeRunAsync } from '../core/errors.js';
-import { fillConfigForm, bindConfigurationForm } from './configuration.js';
-import { runDiagnostics } from './diagnostics.js';
+import { boot, registerSW } from '../core/app.js?v=7';
+import { loadConfig } from '../core/config.js?v=7';
+import { getBible, importBible } from '../db/bible.js?v=7';
+import { localAll, localSet, clearLocalData } from '../db/local.js?v=7';
+import { setupInstall } from '../pwa/install.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
+import { fillConfigForm, bindConfigurationForm } from './configuration.js?v=7';
+import { runDiagnostics } from './diagnostics.js?v=7';
 
 const $ = (id) => document.getElementById(id);
 boot('Admin');

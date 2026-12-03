@@ -1,16 +1,16 @@
 // BEAR CULTO LIVE · áudio do membro: sala LiveKit, volume remoto e microfone sob aprovação.
-import { clamp } from '../core/utils.js';
-import { safeRun, safeRunAsync } from '../core/errors.js';
-import { loadConfig, saveConfig } from '../core/config.js';
-import { audio } from '../audio/audio-engine.js';
+import { clamp } from '../core/utils.js?v=7';
+import { safeRun, safeRunAsync } from '../core/errors.js?v=7';
+import { loadConfig, saveConfig } from '../core/config.js?v=7';
+import { audio } from '../audio/audio-engine.js?v=7';
 import {
   connect,
   publishMicrophone,
   disconnect,
   participantsCount,
   isLiveKitConfigured,
-} from '../audio/audio-webrtc.js';
-import { requestMicrophoneAccess } from '../audio/microphone.js';
+} from '../audio/audio-webrtc.js?v=7';
+import { requestMicrophoneAccess } from '../audio/microphone.js?v=7';
 
 export function initMemberAudio({ onMessage, onError } = {}) {
   let room = null;

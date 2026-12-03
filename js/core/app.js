@@ -1,8 +1,8 @@
 // Bootstrap compartilhado: configuração, estado, logger e monitor de conexão.
-import { loadConfig, PROJECT_ID } from './config.js';
-import { logger } from './logger.js';
-import { setState, state } from './state.js';
-import { startOfflineMonitor } from '../pwa/offline.js';
+import { loadConfig, PROJECT_ID } from './config.js?v=7';
+import { logger } from './logger.js?v=7';
+import { setState, state } from './state.js?v=7';
+import { startOfflineMonitor } from '../pwa/offline.js?v=7';
 
 export function boot(appName) {
   const config = loadConfig();
@@ -20,6 +20,6 @@ export function boot(appName) {
 export function registerSW() {
   if (!('serviceWorker' in navigator)) return;
   if (!/^https?:$/.test(location.protocol)) return;
-  navigator.serviceWorker.register(new URL('./sw.js', location.href), { scope: './' })
+  navigator.serviceWorker.register(new URL('./sw.js?v=7', location.href), { scope: './' })
     .catch((error) => logger.warn('Service worker não registrado', error));
 }

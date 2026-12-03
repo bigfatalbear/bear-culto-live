@@ -1,6 +1,6 @@
-import { loadConfig, saveConfig } from '../core/config.js';
-import { getSupabase, resetClient } from '../supabase/client.js';
-import { safeRunAsync } from '../core/errors.js';
+import { loadConfig, saveConfig } from '../core/config.js?v=7';
+import { getSupabase, resetClient } from '../supabase/client.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
 
 const $ = (id) => document.getElementById(id);
 

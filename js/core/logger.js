@@ -1,4 +1,4 @@
-import { PROJECT_ID } from './config.js';
+import { PROJECT_ID } from './config.js?v=7';
 
 const LEVELS = { debug: 0, info: 1, warn: 2, error: 3 };
 let active = LEVELS.info;

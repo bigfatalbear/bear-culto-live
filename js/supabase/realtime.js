@@ -1,8 +1,8 @@
 // Realtime com UMA única conexão por aparelho (importante para o limite de 200 conexões do plano Free).
 // Reconexão exponencial: 1,2,4,8,16,30s e recuperação de estado pelo chamador.
-import { getSupabase } from './client.js';
-import { logger } from '../core/logger.js';
-import { setState } from '../core/state.js';
+import { getSupabase } from './client.js?v=7';
+import { logger } from '../core/logger.js?v=7';
+import { setState } from '../core/state.js?v=7';
 
 const DELAYS = [1000, 2000, 4000, 8000, 16000, 30000];
 const TABLES = ['culto_estado', 'cenas', 'fila_palavra', 'pedidos_oracao', 'eventos_culto', 'participantes'];

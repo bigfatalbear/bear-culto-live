@@ -1,7 +1,7 @@
-import { diagnoseAudio } from '../audio/audio-diagnostics.js';
-import { isConfigured as supabaseConfigured, getSupabase } from '../supabase/client.js';
-import { isLiveKitConfigured } from '../audio/audio-webrtc.js';
-import { safeRunAsync } from '../core/errors.js';
+import { diagnoseAudio } from '../audio/audio-diagnostics.js?v=7';
+import { isConfigured as supabaseConfigured, getSupabase } from '../supabase/client.js?v=7';
+import { isLiveKitConfigured } from '../audio/audio-webrtc.js?v=7';
+import { safeRunAsync } from '../core/errors.js?v=7';
 
 const $ = (id) => document.getElementById(id);
 
